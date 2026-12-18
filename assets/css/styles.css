@@ -1293,6 +1293,17 @@ p {
   padding-block-end: 0.25rem;
 }
 
+.villa-card .villa-detail-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+}
+
+.villa-card {
+  cursor: pointer;
+}
+
 .villa-detail-link:hover {
   color: var(--text-ivory);
   border-color: var(--text-ivory);
@@ -1867,11 +1878,20 @@ p {
 }
 
 .project-card {
+  position: relative;
   display: flex;
   flex-direction: column;
   background-color: var(--bg-white);
   border: 1px solid var(--border-gold-soft);
   overflow: hidden;
+  cursor: pointer;
+}
+
+.project-card-footer a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 3;
 }
 
 .project-card-media {
