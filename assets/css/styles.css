@@ -1373,15 +1373,44 @@ p {
   margin-block-end: 3rem;
 }
 
-.testimonial-stage {
-  max-inline-size: 860px;
-  margin-inline: auto;
+.testimonials-marquee {
+  overflow: hidden;
+  padding-inline: var(--gutter);
 }
 
-.testimonial-card {
+.testimonials-track {
+  display: flex;
+  gap: 1.75rem;
+  width: max-content;
+  animation: marquee-scroll 38s linear infinite;
+}
+
+.testimonials-marquee:hover .testimonials-track,
+.testimonials-marquee:focus-within .testimonials-track {
+  animation-play-state: paused;
+}
+
+.testimonials-track .testimonial-card {
+  flex: 0 0 clamp(300px, 38vw, 480px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
   background-color: var(--bg-ivory);
-  padding: clamp(2rem, 4vw, 3.5rem);
+  padding: clamp(1.75rem, 3vw, 2.5rem);
   border: 1px solid rgba(184, 155, 106, 0.25);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .testimonials-track {
+    animation: none;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: auto;
+  }
+
+  .testimonial-duplicate {
+    display: none;
+  }
 }
 
 .testimonial-quote {
