@@ -32,7 +32,7 @@
 
   /* Typography */
   --font-serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
-  --font-body: 'Amiko', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body: 'Times New Roman', Times, Georgia, serif;
   --font-ui: 'Albert Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
 
   /* Layout & Spacing */
