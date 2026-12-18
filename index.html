@@ -22,24 +22,51 @@
 
   <link rel="stylesheet" href="assets/css/styles.css">
 
-  <!-- Structured Data: Local Real Estate Advisory -->
+  <!-- Structured Data: Entity SEO, Local Real Estate Advisory & WebSite -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "RealEstateAgent",
-    "name": "Smart Villa Advisors Hyd",
-    "url": "https://smartvillaadvisorshyd.vercel.app/",
-    "telephone": "+91-40-4821-9000",
-    "email": "advisors@smartvillahyd.com",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "Shamshabad",
-      "addressLocality": "Hyderabad",
-      "addressRegion": "Telangana",
-      "postalCode": "501218",
-      "addressCountry": "IN"
-    },
-    "areaServed": ["Kokapet", "Jubilee Hills", "Banjara Hills", "Tellapur", "Kollur", "Mokila", "Gandipet"]
+    "@graph": [
+      {
+        "@type": "RealEstateAgent",
+        "@id": "https://smartvillaadvisorshyd.vercel.app/#organization",
+        "name": "Smart Villa Advisors Hyd",
+        "url": "https://smartvillaadvisorshyd.vercel.app/",
+        "telephone": "+91-40-4821-9000",
+        "email": "advisors@smartvillahyd.com",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Shamshabad",
+          "addressLocality": "Hyderabad",
+          "addressRegion": "Telangana",
+          "postalCode": "501218",
+          "addressCountry": "IN"
+        },
+        "areaServed": [
+          "Shamshabad",
+          "Maheshwaram",
+          "Tukkuguda",
+          "Kongara Kalan",
+          "ORR Exit 13",
+          "ORR Exit 14",
+          "South Hyderabad"
+        ],
+        "knowsAbout": [
+          "Luxury Gated Community Villas in South Hyderabad",
+          "TS-RERA & HMDA Villa Due Diligence",
+          "NRI Villa Investment Advisory Hyderabad"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://smartvillaadvisorshyd.vercel.app/#website",
+        "url": "https://smartvillaadvisorshyd.vercel.app/",
+        "name": "Smart Villa Advisors Hyd",
+        "publisher": {
+          "@id": "https://smartvillaadvisorshyd.vercel.app/#organization"
+        }
+      }
+    ]
   }
   </script>
 </head>
