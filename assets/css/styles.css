@@ -58,6 +58,29 @@ html {
   scroll-behavior: smooth;
 }
 
+@media (max-width: 640px) {
+  .testimonials-track {
+    gap: 1rem;
+  }
+
+  .testimonials-track .testimonial-card {
+    flex: 0 0 min(82vw, 300px);
+    padding: 1.25rem;
+  }
+
+  .testimonials-track .testimonial-quote {
+    font-size: 1.0625rem;
+    line-height: 1.4;
+    margin-block-end: 1rem;
+  }
+
+  .testimonials-track .author-monogram {
+    inline-size: 40px;
+    block-size: 40px;
+    font-size: 1rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -764,6 +787,29 @@ p {
   transform: scale(1);
 }
 
+@media (max-width: 640px) {
+  .testimonials-track {
+    gap: 1rem;
+  }
+
+  .testimonials-track .testimonial-card {
+    flex: 0 0 min(82vw, 300px);
+    padding: 1.25rem;
+  }
+
+  .testimonials-track .testimonial-quote {
+    font-size: 1.0625rem;
+    line-height: 1.4;
+    margin-block-end: 1rem;
+  }
+
+  .testimonials-track .author-monogram {
+    inline-size: 40px;
+    block-size: 40px;
+    font-size: 1rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero-slide {
     transition: none;
@@ -1019,6 +1065,29 @@ p {
   }
 }
 
+@media (max-width: 640px) {
+  .testimonials-track {
+    gap: 1rem;
+  }
+
+  .testimonials-track .testimonial-card {
+    flex: 0 0 min(82vw, 300px);
+    padding: 1.25rem;
+  }
+
+  .testimonials-track .testimonial-quote {
+    font-size: 1.0625rem;
+    line-height: 1.4;
+    margin-block-end: 1rem;
+  }
+
+  .testimonials-track .author-monogram {
+    inline-size: 40px;
+    block-size: 40px;
+    font-size: 1rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .marquee-track {
     animation: none;
@@ -1150,6 +1219,7 @@ p {
   justify-content: space-between;
   min-block-size: 320px;
   overflow: hidden;
+  border-radius: 12px;
   background-color: #1A1815;
   color: var(--text-ivory);
 }
@@ -1400,6 +1470,29 @@ p {
   border: 1px solid rgba(184, 155, 106, 0.25);
 }
 
+@media (max-width: 640px) {
+  .testimonials-track {
+    gap: 1rem;
+  }
+
+  .testimonials-track .testimonial-card {
+    flex: 0 0 min(82vw, 300px);
+    padding: 1.25rem;
+  }
+
+  .testimonials-track .testimonial-quote {
+    font-size: 1.0625rem;
+    line-height: 1.4;
+    margin-block-end: 1rem;
+  }
+
+  .testimonials-track .author-monogram {
+    inline-size: 40px;
+    block-size: 40px;
+    font-size: 1rem;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .testimonials-track {
     animation: none;
@@ -1534,6 +1627,7 @@ p {
 .gallery-tile {
   position: relative;
   overflow: hidden;
+  border-radius: 12px;
   background-color: var(--bg-parchment);
   aspect-ratio: 4 / 3;
 }
