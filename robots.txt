@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://smartvillahyd.com/sitemap.xml
+Sitemap: https://smartvillaadvisorshyd.vercel.app/sitemap.xml
