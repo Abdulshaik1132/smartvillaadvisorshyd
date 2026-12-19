@@ -2554,3 +2554,5 @@ p {
   font-size: clamp(1.25rem, 1.5vw, 1.5rem);
   color: var(--text-ivory);
 }
+
+.nav-cta { border-radius: 9999px !important; }
