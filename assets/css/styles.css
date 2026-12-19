@@ -2578,3 +2578,33 @@ p {
 
 /* Capsule style for Project Highlights */
 .highlight-card { border-radius: 9999px !important; padding-inline: 1.5rem !important; }
+
+/* Light gold outline for Project Highlights capsules (always on mobile, on hover for PC) */
+.highlight-card {
+  border: 1.5px solid transparent !important;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease !important;
+}
+@media (max-width: 768px) {
+  .highlight-card {
+    border-color: rgba(205, 173, 119, 0.8) !important;
+    box-shadow: 0 0 0 1px rgba(205, 173, 119, 0.18) !important;
+  }
+}
+@media (min-width: 769px) {
+  .highlight-card:hover {
+    border-color: rgba(205, 173, 119, 0.9) !important;
+    box-shadow: 0 0 0 1px rgba(205, 173, 119, 0.25) !important;
+  }
+}
+
+/* Slightly rounded edges for Sq. Yards config cells and Starting Price banner */
+.config-cell {
+  border-radius: 10px !important;
+}
+.config-grid-2x2 {
+  gap: 0.75rem !important;
+}
+.pricing-banner {
+  border-radius: 12px !important;
+  overflow: hidden !important;
+}
