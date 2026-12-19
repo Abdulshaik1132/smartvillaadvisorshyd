@@ -819,9 +819,20 @@
         });
       });
 
+      let touchStartX = 0;
+      root.addEventListener("touchstart", (e) => {
+        touchStartX = e.changedTouches[0].screenX;
+      }, { passive: true });
+      root.addEventListener("touchend", (e) => {
+        const diff = e.changedTouches[0].screenX - touchStartX;
+        if (Math.abs(diff) > 40) {
+          show(diff < 0 ? active + 1 : active - 1);
+          start();
+        }
+      }, { passive: true });
+
       function start() {
         window.clearInterval(timer);
-        if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
         timer = window.setInterval(() => show(active + 1), 3600);
       }
 
