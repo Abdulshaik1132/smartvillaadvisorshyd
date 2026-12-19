@@ -2558,3 +2558,20 @@ p {
 .nav-cta { border-radius: 9999px !important; }
 
 .site-header .btn-outline-light, .site-header .btn-gold { border-radius: 9999px !important; }
+
+/* Villa Projects dropdown location subtitle */
+.dropdown-list a {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+.dropdown-title {
+  font-weight: 500;
+}
+.dropdown-loc {
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-accent, #CDAD77);
+  opacity: 0.85;
+}
