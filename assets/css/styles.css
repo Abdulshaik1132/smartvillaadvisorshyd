@@ -2575,3 +2575,6 @@ p {
   color: var(--color-accent, #CDAD77);
   opacity: 0.85;
 }
+
+/* Capsule style for Project Highlights */
+.highlight-card { border-radius: 9999px !important; padding-inline: 1.5rem !important; }
