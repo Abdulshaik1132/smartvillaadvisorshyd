@@ -2641,3 +2641,33 @@ p {
     object-fit: cover !important;
   }
 }
+
+/* Center Starting Price text on all villa pages */
+.pricing-banner {
+  text-align: center !important;
+}
+.pricing-col {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  text-align: center !important;
+}
+
+/* Center 32+ / 4.9 / 100% metrics text on mobile */
+@media (max-width: 768px) {
+  .metrics-grid,
+  .stats-grid,
+  .stats-row,
+  .villa-metrics-grid {
+    text-align: center !important;
+    justify-items: center !important;
+  }
+  .metric-item,
+  .stat-item,
+  .villa-metric-item {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+  }
+}
