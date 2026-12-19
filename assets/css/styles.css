@@ -2556,3 +2556,5 @@ p {
 }
 
 .nav-cta { border-radius: 9999px !important; }
+
+.site-header .btn-outline-light, .site-header .btn-gold { border-radius: 9999px !important; }
