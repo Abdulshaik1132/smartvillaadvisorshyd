@@ -2618,3 +2618,26 @@ p {
   min-block-size: 240px;
   border-radius: 12px;
 }
+
+/* Fix mobile slideshow width & alignment on all villa project pages */
+.living-grid > * {
+  min-inline-size: 0;
+  inline-size: 100%;
+}
+@media (max-width: 768px) {
+  .living-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+  .showcase-rotator {
+    inline-size: 100% !important;
+    max-inline-size: 100% !important;
+    aspect-ratio: 4 / 3 !important;
+    min-block-size: 220px !important;
+    margin-inline: auto !important;
+  }
+  .showcase-slide img {
+    inline-size: 100% !important;
+    block-size: 100% !important;
+    object-fit: cover !important;
+  }
+}
