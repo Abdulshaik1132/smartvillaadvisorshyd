@@ -112,7 +112,7 @@ async function loadBlogList() {
           : "";
         const meta = [post.category, date].filter(Boolean).join(" • ");
         const img = post.imageUrl
-          ? `<div class="project-card-media" style="border-radius:12px;overflow:hidden;"><img decoding="async" src="${escapeHtml(post.imageUrl)}?w=800&auto=format" alt="${escapeHtml(post.imageAlt || post.title)}" width="800" height="500" loading="lazy"></div>`
+          ? `<a href="blog-post.html/${encodeURIComponent(post.slug)}" class="project-card-media" style="display:block;border-radius:12px;overflow:hidden;"><img decoding="async" src="${escapeHtml(post.imageUrl)}?w=800&auto=format" alt="${escapeHtml(post.imageAlt || post.title)}" width="800" height="500" loading="lazy"></a>`
           : "";
         return `
           <article class="project-card">
