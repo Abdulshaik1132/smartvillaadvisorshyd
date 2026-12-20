@@ -5,4 +5,5 @@ export default defineCliConfig({
     projectId: 'unz1zgnm',
     dataset: 'production',
   },
+  studioHost: 'smartvillaadvisorshyd',
 })
