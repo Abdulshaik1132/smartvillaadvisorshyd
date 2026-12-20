@@ -1,7 +1,7 @@
 // Sanity CMS Integration for Smart Villa Advisors Hyd Blog
 // Replace projectId with your Sanity Project ID (from manage.sanity.io)
 const SANITY_CONFIG = {
-  projectId: "YOUR_SANITY_PROJECT_ID",
+  projectId: "unz1zgnm",
   dataset: "production",
   apiVersion: "2024-01-01"
 };
