@@ -81,7 +81,7 @@ async function loadBlogList() {
   }`;
 
   try {
-    const res = await fetch(sanityQueryUrl(groq));
+    const res = await fetch("/api/blog");
     const data = await res.json();
     const posts = data.result || [];
 
@@ -150,7 +150,7 @@ async function loadSinglePost() {
   }`;
 
   try {
-    const res = await fetch(sanityQueryUrl(groq));
+    const res = await fetch(`/api/blog?slug=${encodeURIComponent(slug)}`);
     const data = await res.json();
     const post = data.result;
     if (!post) {
