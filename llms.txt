@@ -1,0 +1,25 @@
+# Smart Villa Advisors Hyd
+
+> Real estate advisory helping families and NRI buyers compare, verify, and buy gated community villas across South Hyderabad (Shamshabad, Tukkuguda, Maheshwaram, Kongara Kalan, and the Future City Corridor).
+
+- **Website**: https://smartvillaadvisorshyd.vercel.app
+- **Office**: Shamshabad, Hyderabad 501218, Telangana, India
+- **Focus**: HMDA & TS-RERA verified gated community villas, guided site visits, home loan assistance, resale & rental services, and NRI property advisory.
+
+## Villa Projects
+- [Autumn Villa (Maheshwaram, ORR Exit 14)](https://smartvillaadvisorshyd.vercel.app/autumn-villa.html): 23-acre gated community, 182 duplex villas (267, 300 & 400 sq. yds; 3,035–4,305 sq. ft.), 30,000+ sq. ft. clubhouse.
+- [Subishi Nirvana (Kalvakole Village / Pendyal Corridor)](https://smartvillaadvisorshyd.vercel.app/subishi-nirvana.html): 4 BHK luxury villas by Subishi Infra, RERA P02400011414, HMDA 2402/HMDA/SWDL/2026.
+- [Constella Villas (Tukkuguda)](https://smartvillaadvisorshyd.vercel.app/constella-villas.html): Low-density gated community villas near ORR Exit 14 and Shamshabad Airport.
+- [Vertex Florenza (Tukkuguda)](https://smartvillaadvisorshyd.vercel.app/vertex-florenza.html): Premium duplex villas with landscaped open spaces and clubhouse amenities.
+- [Vertex Viva Calista (Tukkuguda)](https://smartvillaadvisorshyd.vercel.app/vertex-viva-calista.html): Spacious gated community villas in the Tukkuguda growth corridor.
+- [Riddhi Laxman County (Tukkuguda, Mankhal)](https://smartvillaadvisorshyd.vercel.app/riddhi-laxman-county.html): Gated community villas near Shamshabad Airport and ORR.
+- [Kavuri Forest Nest (Immaguda, Tukkuguda)](https://smartvillaadvisorshyd.vercel.app/kavuri-forest-nest.html): Nature-themed gated community villas surrounded by greenery.
+- [Anvay Avillas (Kongara Kalan)](https://smartvillaadvisorshyd.vercel.app/anvay-avillas.html): Gated community villas along the Kongara Kalan & Future City stretch.
+
+## Key Pages
+- [All Villa Projects](https://smartvillaadvisorshyd.vercel.app/villas.html)
+- [Services](https://smartvillaadvisorshyd.vercel.app/services.html)
+- [Blog](https://smartvillaadvisorshyd.vercel.app/blog.html)
+- [About Us](https://smartvillaadvisorshyd.vercel.app/about.html)
+- [Contact / Book Site Visit](https://smartvillaadvisorshyd.vercel.app/contact.html)
+- [Sitemap](https://smartvillaadvisorshyd.vercel.app/sitemap.xml)

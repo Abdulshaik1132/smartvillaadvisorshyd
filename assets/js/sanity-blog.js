@@ -183,6 +183,36 @@ async function loadSinglePost() {
     setMeta("og:description", seoDesc, true);
     if (post.imageUrl) setMeta("og:image", post.imageUrl, true);
 
+    // Inject dynamic BlogPosting JSON-LD schema for SEO / AIO / GEO
+    const existingSchema = document.getElementById("sanity-blogposting-schema");
+    if (existingSchema) existingSchema.remove();
+    const schemaScript = document.createElement("script");
+    schemaScript.type = "application/ld+json";
+    schemaScript.id = "sanity-blogposting-schema";
+    schemaScript.textContent = JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": post.title,
+      "description": seoDesc,
+      "image": post.imageUrl ? [post.imageUrl] : undefined,
+      "datePublished": post.publishedAt || undefined,
+      "author": {
+        "@type": "Organization",
+        "name": post.author || "Smart Villa Advisors Hyd"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "Smart Villa Advisors Hyd",
+        "url": "https://smartvillaadvisorshyd.vercel.app"
+      },
+      "mainEntityOfPage": {
+        "@type": "WebPage",
+        "@id": window.location.href
+      },
+      "keywords": focusKw || undefined
+    });
+    document.head.appendChild(schemaScript);
+
     const date = post.publishedAt
       ? new Date(post.publishedAt).toLocaleDateString("en-IN", { year: "numeric", month: "long", day: "numeric" })
       : "";
