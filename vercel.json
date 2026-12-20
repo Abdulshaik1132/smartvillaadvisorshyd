@@ -3,6 +3,10 @@
     {
       "source": "/sitemap.xml",
       "destination": "/api/sitemap"
+    },
+    {
+      "source": "/blog-post.html/:slug",
+      "destination": "/blog-post.html"
     }
   ]
 }

@@ -43,7 +43,7 @@ module.exports = async (req, res) => {
       postEntries = posts
         .map((p) => {
           const lastmod = (p._updatedAt || p.publishedAt || today).split("T")[0];
-          const loc = `${BASE_URL}/blog-post.html?slug=${encodeURIComponent(p.slug)}`;
+          const loc = `${BASE_URL}/blog-post.html/${encodeURIComponent(p.slug)}`;
           return `  <url>\n    <loc>${escapeXml(loc)}</loc>\n    <lastmod>${escapeXml(lastmod)}</lastmod>\n    <changefreq>weekly</changefreq>\n    <priority>0.7</priority>\n  </url>`;
         })
         .join("\n");

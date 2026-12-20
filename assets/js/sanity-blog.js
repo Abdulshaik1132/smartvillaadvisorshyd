@@ -105,10 +105,10 @@ async function loadBlogList() {
             ${img}
             <div class="project-card-body">
               ${meta ? `<span class="eyebrow">${escapeHtml(meta)}</span>` : ""}
-              <h3><a href="blog-post.html?slug=${encodeURIComponent(post.slug)}">${escapeHtml(post.title)}</a></h3>
+              <h3><a href="blog-post.html/${encodeURIComponent(post.slug)}">${escapeHtml(post.title)}</a></h3>
               <p>${escapeHtml(post.excerpt || "")}</p>
               <div class="project-card-footer">
-                <a class="btn-gold" href="blog-post.html?slug=${encodeURIComponent(post.slug)}" style="border-radius:9999px;">Read Article</a>
+                <a class="btn-gold" href="blog-post.html/${encodeURIComponent(post.slug)}" style="border-radius:9999px;">Read Article</a>
               </div>
             </div>
           </article>`;
@@ -124,7 +124,8 @@ async function loadSinglePost() {
   if (!container) return;
 
   const params = new URLSearchParams(window.location.search);
-  const slug = params.get("slug");
+  const pathMatch = window.location.pathname.match(/\/blog-post\.html\/([^/]+)/);
+  const slug = pathMatch ? decodeURIComponent(pathMatch[1]) : params.get("slug");
   if (!slug || SANITY_CONFIG.projectId === "YOUR_SANITY_PROJECT_ID") {
     container.innerHTML = `<p style="text-align:center;opacity:0.85;">Post not found. <a href="blog.html">Back to Blog</a></p>`;
     return;
