@@ -2742,3 +2742,22 @@ p {
     font-size: 0.8rem !important;
   }
 }
+
+/* Keep Sanity blog post thumbnails balanced and never full-width */
+#sanity-blog-grid {
+  display: grid !important;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 360px)) !important;
+  gap: 2rem !important;
+  justify-content: center !important;
+}
+#sanity-blog-grid .project-card-media {
+  aspect-ratio: 16 / 9 !important;
+  overflow: hidden !important;
+  border-radius: 12px !important;
+}
+#sanity-blog-grid .project-card-media img {
+  inline-size: 100% !important;
+  block-size: 100% !important;
+  object-fit: cover !important;
+  object-position: center !important;
+}
