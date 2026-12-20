@@ -26,20 +26,14 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <style>
     .site-header { background: #1C1F1A !important; }
-    .sanity-article-body p {
-      line-height: 1.72 !important;
-      margin-bottom: 1.15rem !important;
-      max-inline-size: 68ch;
-    }
     @media (max-width: 768px) {
       #sanity-post-content h1 {
-        font-size: 1.75rem !important;
-        line-height: 1.25 !important;
+        font-size: clamp(1.6rem, 6.2vw, 2.1rem) !important;
+        line-height: 1.2 !important;
       }
-      #sanity-post-content h2,
-      #sanity-post-content h3 {
-        font-size: 1.3rem !important;
-        line-height: 1.35 !important;
+      #sanity-post-content h2 {
+        font-size: clamp(1.45rem, 5.5vw, 1.8rem) !important;
+        line-height: 1.28 !important;
       }
     }
   </style>
