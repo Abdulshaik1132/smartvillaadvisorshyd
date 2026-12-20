@@ -24,23 +24,33 @@ function renderPortableText(blocks) {
   return blocks
     .map((block) => {
       if (block._type === "image" && block.asset && block.asset.url) {
-        return `<figure style="margin:2rem 0;"><img decoding="async" src="${escapeHtml(block.asset.url)}?w=1000&auto=format" alt="${escapeHtml(block.alt || "")}" style="width:100%;border-radius:12px;"></figure>`;
+        return `<figure style="margin:2rem 0;"><img decoding="async" src="${escapeHtml(block.asset.url)}?w=1000&auto=format" alt="${escapeHtml(block.alt || "")}" style="width:100%;border-radius:12px;">${block.alt ? `<figcaption style="font-size:0.85rem;opacity:0.7;margin-top:0.45rem;text-align:center;">${escapeHtml(block.alt)}</figcaption>` : ""}</figure>`;
       }
       if (block._type !== "block" || !Array.isArray(block.children)) return "";
+      const markDefs = Array.isArray(block.markDefs) ? block.markDefs : [];
       const text = block.children.map((child) => {
         let t = escapeHtml(child.text);
         if (Array.isArray(child.marks)) {
-          if (child.marks.includes("strong")) t = `<strong>${t}</strong>`;
-          if (child.marks.includes("em")) t = `<em>${t}</em>`;
-          if (child.marks.includes("underline")) t = `<u>${t}</u>`;
+          child.marks.forEach((markKey) => {
+            if (markKey === "strong") t = `<strong>${t}</strong>`;
+            else if (markKey === "em") t = `<em>${t}</em>`;
+            else if (markKey === "underline") t = `<u>${t}</u>`;
+            else {
+              const def = markDefs.find((d) => d._key === markKey);
+              if (def && def._type === "link" && def.href) {
+                t = `<a href="${escapeHtml(def.href)}" style="color:#9a7b45;text-decoration:underline;font-weight:500;">${t}</a>`;
+              }
+            }
+          });
         }
         return t;
       }).join("");
-      if (block.style === "h2") return `<h2>${text}</h2>`;
-      if (block.style === "h3") return `<h3>${text}</h3>`;
-      if (block.style === "h4") return `<h4>${text}</h4>`;
-      if (block.style === "blockquote") return `<blockquote>${text}</blockquote>`;
-      return `<p>${text}</p>`;
+      if (block.style === "h1") return `<h1 style="margin:1.75rem 0 0.75rem;">${text}</h1>`;
+      if (block.style === "h2") return `<h2 style="margin:2rem 0 0.75rem;">${text}</h2>`;
+      if (block.style === "h3") return `<h3 style="margin:1.5rem 0 0.5rem;">${text}</h3>`;
+      if (block.style === "h4") return `<h4 style="margin:1.25rem 0 0.4rem;">${text}</h4>`;
+      if (block.style === "blockquote") return `<blockquote style="border-left:3px solid #CDAD77;padding-left:1rem;margin:1.5rem 0;font-style:italic;opacity:0.9;">${text}</blockquote>`;
+      return `<p style="margin:0 0 1.15rem;">${text}</p>`;
     })
     .join("\n");
 }
