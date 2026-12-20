@@ -23,14 +23,38 @@ function renderPortableText(blocks) {
   if (!Array.isArray(blocks)) return "";
   return blocks
     .map((block) => {
+      if (block._type === "image" && block.asset && block.asset.url) {
+        return `<figure style="margin:2rem 0;"><img decoding="async" src="${escapeHtml(block.asset.url)}?w=1000&auto=format" alt="${escapeHtml(block.alt || "")}" style="width:100%;border-radius:12px;"></figure>`;
+      }
       if (block._type !== "block" || !Array.isArray(block.children)) return "";
-      const text = block.children.map((child) => escapeHtml(child.text)).join("");
+      const text = block.children.map((child) => {
+        let t = escapeHtml(child.text);
+        if (Array.isArray(child.marks)) {
+          if (child.marks.includes("strong")) t = `<strong>${t}</strong>`;
+          if (child.marks.includes("em")) t = `<em>${t}</em>`;
+          if (child.marks.includes("underline")) t = `<u>${t}</u>`;
+        }
+        return t;
+      }).join("");
       if (block.style === "h2") return `<h2>${text}</h2>`;
       if (block.style === "h3") return `<h3>${text}</h3>`;
+      if (block.style === "h4") return `<h4>${text}</h4>`;
       if (block.style === "blockquote") return `<blockquote>${text}</blockquote>`;
       return `<p>${text}</p>`;
     })
     .join("\n");
+}
+
+function setMeta(name, content, isProperty) {
+  if (!content) return;
+  const attr = isProperty ? "property" : "name";
+  let el = document.querySelector(`meta[${attr}="${name}"]`);
+  if (!el) {
+    el = document.createElement("meta");
+    el.setAttribute(attr, name);
+    document.head.appendChild(el);
+  }
+  el.setAttribute("content", content);
 }
 
 async function loadBlogList() {
@@ -48,10 +72,12 @@ async function loadBlogList() {
   const groq = `*[_type == "post" && defined(slug.current)] | order(publishedAt desc){
     title,
     "slug": slug.current,
+    author,
+    category,
     publishedAt,
     excerpt,
     "imageUrl": mainImage.asset->url,
-    "author": author->name
+    "imageAlt": mainImage.alt
   }`;
 
   try {
@@ -70,14 +96,15 @@ async function loadBlogList() {
         const date = post.publishedAt
           ? new Date(post.publishedAt).toLocaleDateString("en-IN", { year: "numeric", month: "long", day: "numeric" })
           : "";
+        const meta = [post.category, date].filter(Boolean).join(" • ");
         const img = post.imageUrl
-          ? `<div class="project-card-media" style="border-radius:12px;overflow:hidden;"><img decoding="async" src="${escapeHtml(post.imageUrl)}?w=800&auto=format" alt="${escapeHtml(post.title)}" width="800" height="500" loading="lazy"></div>`
+          ? `<div class="project-card-media" style="border-radius:12px;overflow:hidden;"><img decoding="async" src="${escapeHtml(post.imageUrl)}?w=800&auto=format" alt="${escapeHtml(post.imageAlt || post.title)}" width="800" height="500" loading="lazy"></div>`
           : "";
         return `
           <article class="project-card">
             ${img}
             <div class="project-card-body">
-              ${date ? `<span class="eyebrow">${escapeHtml(date)}</span>` : ""}
+              ${meta ? `<span class="eyebrow">${escapeHtml(meta)}</span>` : ""}
               <h3><a href="blog-post.html?slug=${encodeURIComponent(post.slug)}">${escapeHtml(post.title)}</a></h3>
               <p>${escapeHtml(post.excerpt || "")}</p>
               <div class="project-card-footer">
@@ -105,10 +132,20 @@ async function loadSinglePost() {
 
   const groq = `*[_type == "post" && slug.current == "${slug.replace(/"/g, "")}"][0]{
     title,
+    author,
+    category,
     publishedAt,
+    excerpt,
     "imageUrl": mainImage.asset->url,
-    "author": author->name,
-    body
+    "imageAlt": mainImage.alt,
+    body[]{
+      ...,
+      _type == "image" => {
+        ...,
+        "asset": asset->{url}
+      }
+    },
+    seo
   }`;
 
   try {
@@ -120,17 +157,28 @@ async function loadSinglePost() {
       return;
     }
 
-    document.title = `${post.title} | Smart Villa Advisors Hyd`;
+    // Apply SEO fields from Sanity (with fallback to title/excerpt)
+    const seoTitle = (post.seo && post.seo.metaTitle) || `${post.title} | Smart Villa Advisors Hyd`;
+    const seoDesc = (post.seo && post.seo.metaDescription) || post.excerpt || "";
+    const focusKw = (post.seo && post.seo.focusKeyword) || "";
+    document.title = seoTitle;
+    setMeta("description", seoDesc, false);
+    if (focusKw) setMeta("keywords", focusKw, false);
+    setMeta("og:title", seoTitle, true);
+    setMeta("og:description", seoDesc, true);
+    if (post.imageUrl) setMeta("og:image", post.imageUrl, true);
+
     const date = post.publishedAt
       ? new Date(post.publishedAt).toLocaleDateString("en-IN", { year: "numeric", month: "long", day: "numeric" })
       : "";
+    const metaParts = [post.category, date, post.author].filter(Boolean).join(" • ");
     const heroImg = post.imageUrl
-      ? `<img decoding="async" src="${escapeHtml(post.imageUrl)}?w=1200&auto=format" alt="${escapeHtml(post.title)}" style="width:100%;border-radius:12px;margin-bottom:2rem;">`
+      ? `<img decoding="async" src="${escapeHtml(post.imageUrl)}?w=1200&auto=format" alt="${escapeHtml(post.imageAlt || post.title)}" style="width:100%;border-radius:12px;margin-bottom:2rem;">`
       : "";
 
     container.innerHTML = `
       <article style="max-width:780px;margin:0 auto;">
-        ${date ? `<span class="eyebrow">${escapeHtml(date)}${post.author ? " • " + escapeHtml(post.author) : ""}</span>` : ""}
+        ${metaParts ? `<span class="eyebrow">${escapeHtml(metaParts)}</span>` : ""}
         <h1 style="margin:0.5rem 0 1.5rem;">${escapeHtml(post.title)}</h1>
         ${heroImg}
         <div class="sanity-article-body" style="line-height:1.8;font-size:1.05rem;">
