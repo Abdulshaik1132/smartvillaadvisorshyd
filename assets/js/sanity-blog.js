@@ -24,7 +24,11 @@ function renderPortableText(blocks) {
   return blocks
     .map((block) => {
       if (block._type === "image" && block.asset && block.asset.url) {
-        return `<figure style="margin:2rem 0;"><img decoding="async" src="${escapeHtml(block.asset.url)}?w=1000&auto=format" alt="${escapeHtml(block.alt || "")}" style="width:100%;border-radius:12px;">${block.alt ? `<figcaption style="font-size:0.85rem;opacity:0.7;margin-top:0.45rem;text-align:center;">${escapeHtml(block.alt)}</figcaption>` : ""}</figure>`;
+        const isAutumn = /autumn villa/i.test(block.alt || "");
+        const imgStyle = isAutumn
+          ? "width:100%;aspect-ratio:16/4;object-fit:cover;object-position:center;border-radius:12px;"
+          : "width:100%;border-radius:12px;";
+        return `<figure style="margin:2rem 0;"><img decoding="async" src="${escapeHtml(block.asset.url)}?w=1200&auto=format" alt="${escapeHtml(block.alt || "")}" style="${imgStyle}">${block.alt ? `<figcaption style="font-size:0.85rem;opacity:0.7;margin-top:0.45rem;text-align:center;">${escapeHtml(block.alt)}</figcaption>` : ""}</figure>`;
       }
       if (block._type !== "block" || !Array.isArray(block.children)) return "";
       const markDefs = Array.isArray(block.markDefs) ? block.markDefs : [];
