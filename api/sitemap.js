@@ -6,6 +6,7 @@ const SANITY_API_VERSION = "2024-01-01";
 const STATIC_PAGES = [
   ["", "1.0", "weekly"],
   ["villas.html", "0.9", "weekly"],
+  ["find-your-villa.html", "0.9", "weekly"],
   ["services.html", "0.8", "monthly"],
   ["blog.html", "0.8", "daily"],
   ["about.html", "0.7", "monthly"],

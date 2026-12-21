@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Find Your Villa | Search Luxury Villas in South Hyderabad — Smart Villa Advisors Hyd</title>
+  <meta name="description" content="Search and filter HMDA & TS-RERA gated community villas in South Hyderabad by location and budget. Compare Maheshwaram, Tukkuguda, Kongara Kalan & Shamshabad villas.">
+  <link rel="canonical" href="https://smartvillaadvisorshyd.vercel.app/services.html">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Services | Smart Villa Advisors Hyd">
+  <meta property="og:description" content="End-to-end real estate services for Hyderabad villa buyers, sellers, and NRI investors.">
+  <meta property="og:image" content="assets/images/villa-kokapet.jpg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&family=Amiko:wght@400;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <style>
+    .project-card-media {
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    .project-card-media img {
+      border-radius: 12px;
+    }
+    .project-card-footer .btn-gold,
+    .nav-cta {
+      border-radius: 9999px !important;
+    }
+  </style>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <style>
+    .villa-finder-card {
+      background: #ffffff;
+      border: 1px solid rgba(205, 173, 119, 0.45);
+      border-radius: 16px;
+      padding: 2rem;
+      max-inline-size: 980px;
+      margin: -3.5rem auto 0;
+      position: relative;
+      z-index: 2;
+      box-shadow: 0 20px 50px rgba(28, 31, 26, 0.12);
+    }
+    .villa-finder-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr auto;
+      gap: 1.25rem;
+      align-items: end;
+    }
+    @media (max-width: 768px) {
+      .villa-finder-card { margin-top: -2rem; padding: 1.35rem; }
+      .villa-finder-grid { grid-template-columns: 1fr; }
+    }
+    .finder-field label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #6b6356;
+      margin-bottom: 0.45rem;
+    }
+    .finder-field select {
+      inline-size: 100%;
+      padding: 0.85rem 1rem;
+      border-radius: 10px;
+      border: 1px solid rgba(28, 31, 26, 0.18);
+      background: #faf9f6;
+      color: #1c1f1a;
+      font-size: 0.98rem;
+      outline: none;
+    }
+    .finder-field select:focus {
+      border-color: #CDAD77;
+      box-shadow: 0 0 0 3px rgba(205, 173, 119, 0.22);
+    }
+    #villa-search-results {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 360px));
+      gap: 2rem;
+      justify-content: center;
+      margin-top: 2.5rem;
+    }
+    #villa-search-results .project-card {
+      border-radius: 14px;
+      overflow: hidden;
+      background: #fff;
+      border: 1px solid rgba(205, 173, 119, 0.3);
+      display: flex;
+      flex-direction: column;
+    }
+    #villa-search-results .project-card-media {
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      display: block;
+    }
+    #villa-search-results .project-card-media img {
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: cover;
+    }
+    #villa-search-results .project-card-body {
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+    #villa-search-results .project-card-footer {
+      margin-top: auto;
+      padding-top: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+    }
+    .finder-count {
+      text-align: center;
+      color: #6b6356;
+      margin-top: 2rem;
+      font-size: 0.95rem;
+    }
+    .finder-empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 3rem 1.5rem;
+      background: #fff;
+      border: 1px dashed rgba(205, 173, 119, 0.6);
+      border-radius: 14px;
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-brand">
+        <a class="brand-logo" href="index.html" aria-label="Smart Villa Advisors Hyd — Home">
+          <svg class="brand-logo-svg" viewBox="0 0 260 112" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <g fill="#CDAD77">
+              <polygon points="130,6 134,34 126,34"/><polygon points="103,12 123,35 117,38"/><polygon points="157,12 143,38 137,35"/>
+              <polygon points="84,26 115,39 112,43"/><polygon points="176,26 148,43 145,39"/><rect x="86" y="42" width="88" height="2.2"/>
+            </g>
+            <text x="130" y="78" text-anchor="middle" fill="#F7F4EE" font-family="'Albert Sans', sans-serif" font-size="29" font-weight="500" letter-spacing="4">SM&#923;RT VILL&#923;</text>
+            <text x="130" y="100" text-anchor="middle" fill="#F7F4EE" font-family="'Albert Sans', sans-serif" font-size="11.5" font-weight="500" letter-spacing="3.5">ADVISORS &#8226; HYDERABAD</text>
+          </svg>
+        </a>
+      </div>
+
+      <nav class="site-nav" aria-label="Primary">
+        <button class="menu-button" type="button" popovertarget="site-menu" popovertargetaction="toggle" aria-controls="site-menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
+          <span>Menu</span>
+        </button>
+
+        <div id="site-menu" class="site-menu" popover="auto">
+          <div class="drawer-header">
+            <span class="eyebrow" style="margin:0;color:#E1C8A0;">Navigation</span>
+            <button id="drawer-close" class="drawer-close" type="button" aria-label="Close navigation menu">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+              </svg>
+            </button>
+          </div>
+          <ul class="nav-list">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li class="nav-dropdown">
+              <button class="dropdown-trigger" type="button" aria-expanded="false" aria-controls="villas-submenu">
+                <span>Villa Projects</span>
+                <svg class="dropdown-chevron" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+              </button>
+              <ul id="villas-submenu" class="dropdown-list" hidden>
+                <li><a href="villas.html">All Villa Projects</a></li>
+                <li><a href="autumn-villa.html"><span class="dropdown-title">Autumn Villa</span><span class="dropdown-loc">MAHESHWARAM</span></a></li>
+                <li><a href="anvay-avillas.html"><span class="dropdown-title">Anvay Avillas</span><span class="dropdown-loc">KONGARA KALAN</span></a></li>
+                <li><a href="constella-villas.html"><span class="dropdown-title">Constella Villas</span><span class="dropdown-loc">TUKKUGUDA</span></a></li>
+                <li><a href="vertex-florenza.html"><span class="dropdown-title">Vertex Florenza</span><span class="dropdown-loc">TUKKUGUDA</span></a></li>
+                <li><a href="vertex-viva-calista.html"><span class="dropdown-title">Vertex Viva Calista</span><span class="dropdown-loc">TUKKUGUDA</span></a></li>
+                <li><a href="riddhi-laxman-county.html"><span class="dropdown-title">Riddhi Laxman County</span><span class="dropdown-loc">TUKKUGUDA, MANKHAL</span></a></li>
+                <li><a href="kavuri-forest-nest.html"><span class="dropdown-title">Kavuri Forest Nest</span><span class="dropdown-loc">IMMAGUDA, TUKKUGUDA</span></a></li>
+                              <li><a href="subishi-nirvana.html"><span class="dropdown-title">Subishi Nirvana</span><span class="dropdown-loc">MAHESHWARAM, ORR EXIT 15</span></a></li>
+              </ul>
+            </li>
+            <li><a href="find-your-villa.html" aria-current="page">Find Your Villa</a></li>
+        <li><a href="services.html" >Services</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+          <div class="drawer-cta">
+            <a class="btn-gold" href="contact.html#contact-form">Book Site Visit</a>
+          </div>
+        </div>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn-outline-light" href="contact.html#contact-form">Book Site Visit</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" style="min-block-size:clamp(360px,48dvh,460px);">
+      <img decoding="async" class="hero-bg" src="assets/images/villa-kokapet.jpg" alt="Search luxury gated community villas in South Hyderabad" width="1600" height="900" fetchpriority="high">
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="container hero-content" style="text-align:center;">
+        <span class="eyebrow">Curated South Hyderabad Collection</span>
+        <h1 style="color:#fff;">Find Your <em class="accent-italic">Perfect Villa</em></h1>
+        <p class="hero-subcopy" style="margin-inline:auto;">Discover your dream home based on your preferred location and budget.</p>
+      </div>
+    </section>
+
+    <section class="section-ivory" style="padding: 0 0 5rem;">
+      <div class="container">
+        <div class="villa-finder-card">
+          <form id="villa-finder-form" class="villa-finder-grid">
+            <div class="finder-field">
+              <label for="finder-location">Location</label>
+              <select id="finder-location">
+                <option value="all">All Locations</option>
+                <option value="Maheshwaram">Maheshwaram</option>
+                <option value="Tukkuguda">Tukkuguda</option>
+                <option value="Kongara Kalan">Kongara Kalan</option>
+                <option value="Kalvakole / Pendyal">Kalvakole / Pendyal</option>
+              </select>
+            </div>
+            <div class="finder-field">
+              <label for="finder-budget">Budget</label>
+              <select id="finder-budget">
+                <option value="all">All Budgets</option>
+                <option value="below-1">Below ₹1 Crore</option>
+                <option value="1-2">₹1 Crore – ₹2 Crore</option>
+                <option value="2-3">₹2 Crore – ₹3 Crore</option>
+                <option value="3-5">₹3 Crore – ₹5 Crore</option>
+                <option value="above-5">Above ₹5 Crore</option>
+              </select>
+            </div>
+            <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
+              <button type="submit" class="btn-gold" style="border-radius:9999px;padding:0.9rem 2rem;cursor:pointer;">Search Villas</button>
+              <button type="button" id="finder-reset" class="btn-outline-light" style="border-radius:9999px;padding:0.9rem 1.4rem;color:#1c1f1a;border-color:rgba(28,31,26,0.25);cursor:pointer;">Reset</button>
+            </div>
+          </form>
+        </div>
+
+        <p id="finder-count" class="finder-count"></p>
+        <div id="villa-search-results"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const VILLAS = [
+        {
+          name: "Autumn Villa",
+          location: "Maheshwaram",
+          area: "MAHESHWARAM • ORR EXIT 14",
+          priceLabel: "₹1.50 Cr* onwards",
+          minCr: 1.5,
+          maxCr: 2.8,
+          summary: "23-acre gated community with 182 duplex villas (267–400 sq. yds) and a 30,000+ sq. ft. clubhouse.",
+          img: "assets/images/autumn/hero.jpg",
+          url: "autumn-villa.html"
+        },
+        {
+          name: "Subishi Nirvana",
+          location: "Kalvakole / Pendyal",
+          area: "KALVAKOLE / PENDYAL • ORR EXIT 15",
+          priceLabel: "₹2.22 Cr – ₹4.42 Cr*",
+          minCr: 2.22,
+          maxCr: 4.42,
+          summary: "4 BHK luxury villas by Subishi Infra. RERA: P02400011414, HMDA Permit: 2402/HMDA/SWDL/2026.",
+          img: "assets/images/subishi/hero.jpg",
+          url: "subishi-nirvana.html"
+        },
+        {
+          name: "Constella Villas",
+          location: "Tukkuguda",
+          area: "TUKKUGUDA • ORR EXIT 14",
+          priceLabel: "From ₹4.88 Cr*",
+          minCr: 4.88,
+          maxCr: 6.5,
+          summary: "Low-density luxury gated community villas near Rajiv Gandhi International Airport and ORR.",
+          img: "assets/images/constella/hero.webp",
+          url: "constella-villas.html"
+        },
+        {
+          name: "Vertex Florenza",
+          location: "Tukkuguda",
+          area: "TUKKUGUDA • SOUTH HYDERABAD",
+          priceLabel: "Price on Request",
+          minCr: 1.8,
+          maxCr: 3.5,
+          summary: "Premium gated duplex villas with landscaped open spaces and modern clubhouse amenities.",
+          img: "assets/images/vertex/hero.png",
+          url: "vertex-florenza.html"
+        },
+        {
+          name: "Vertex Viva Calista",
+          location: "Tukkuguda",
+          area: "TUKKUGUDA • SOUTH HYDERABAD",
+          priceLabel: "Price on Request",
+          minCr: 2.0,
+          maxCr: 3.5,
+          summary: "Spacious gated community villas in the fast-growing Tukkuguda corridor near ORR Exit 14.",
+          img: "assets/images/calista/hero.png",
+          url: "vertex-viva-calista.html"
+        },
+        {
+          name: "Riddhi Laxman County",
+          location: "Tukkuguda",
+          area: "TUKKUGUDA, MANKHAL",
+          priceLabel: "Price on Request",
+          minCr: 1.5,
+          maxCr: 2.9,
+          summary: "HMDA & TS-RERA approved gated villa community near Shamshabad Airport and ORR.",
+          img: "assets/images/riddhi/hero.jpg",
+          url: "riddhi-laxman-county.html"
+        },
+        {
+          name: "Kavuri Forest Nest",
+          location: "Tukkuguda",
+          area: "IMMAGUDA, TUKKUGUDA",
+          priceLabel: "Price on Request",
+          minCr: 2.0,
+          maxCr: 4.0,
+          summary: "Eco-luxury nature-themed gated community villas surrounded by greenery with quick ORR access.",
+          img: "assets/images/kavuri/hero.png",
+          url: "kavuri-forest-nest.html"
+        },
+        {
+          name: "Anvay Avillas",
+          location: "Kongara Kalan",
+          area: "KONGARA KALAN • FUTURE CITY",
+          priceLabel: "Price on Request",
+          minCr: 1.5,
+          maxCr: 2.8,
+          summary: "Gated community villas along the Kongara Kalan and Future City growth corridor.",
+          img: "assets/images/anvay/hero.jpg",
+          url: "anvay-avillas.html"
+        }
+      ];
+
+      function matchesBudget(v, budget) {
+        if (budget === "all") return true;
+        if (budget === "below-1") return v.minCr < 1;
+        if (budget === "1-2") return v.minCr <= 2 && v.maxCr >= 1;
+        if (budget === "2-3") return v.minCr <= 3 && v.maxCr >= 2;
+        if (budget === "3-5") return v.minCr <= 5 && v.maxCr >= 3;
+        if (budget === "above-5") return v.maxCr > 5;
+        return true;
+      }
+
+      const locEl = document.getElementById("finder-location");
+      const budEl = document.getElementById("finder-budget");
+      const formEl = document.getElementById("villa-finder-form");
+      const resetEl = document.getElementById("finder-reset");
+      const countEl = document.getElementById("finder-count");
+      const gridEl = document.getElementById("villa-search-results");
+
+      function render() {
+        const loc = locEl.value;
+        const bud = budEl.value;
+        const filtered = VILLAS.filter(v => (loc === "all" || v.location === loc) && matchesBudget(v, bud));
+
+        countEl.textContent = filtered.length === 1
+          ? "Showing 1 matching villa project"
+          : "Showing " + filtered.length + " matching villa projects";
+
+        if (!filtered.length) {
+          gridEl.innerHTML = '<div class="finder-empty">'
+            + '<h3>No exact villa matches for that filter</h3>'
+            + '<p style="margin:0.75rem 0 1.5rem;opacity:0.85;">Try a broader budget or location, or talk to our advisors for upcoming off-market options.</p>'
+            + '<a class="btn-gold" href="contact.html#contact-form" style="border-radius:9999px;">Talk to an Advisor</a>'
+            + '</div>';
+          return;
+        }
+
+        gridEl.innerHTML = filtered.map(v =>
+          '<article class="project-card">'
+          + '<a class="project-card-media" href="' + v.url + '"><img decoding="async" loading="lazy" src="' + v.img + '" alt="' + v.name + ' in ' + v.location + '"></a>'
+          + '<div class="project-card-body">'
+          + '<span class="eyebrow">' + v.area + '</span>'
+          + '<h3 style="margin:0.35rem 0 0.6rem;"><a href="' + v.url + '">' + v.name + '</a></h3>'
+          + '<p style="opacity:0.85;line-height:1.6;">' + v.summary + '</p>'
+          + '<div class="project-card-footer">'
+          + '<strong style="color:#1c1f1a;">' + v.priceLabel + '</strong>'
+          + '<a class="btn-gold" href="' + v.url + '" style="border-radius:9999px;padding:0.65rem 1.35rem;">View Villa</a>'
+          + '</div>'
+          + '</div>'
+          + '</article>'
+        ).join("");
+      }
+
+      formEl.addEventListener("submit", function (e) { e.preventDefault(); render(); });
+      locEl.addEventListener("change", render);
+      budEl.addEventListener("change", render);
+      resetEl.addEventListener("click", function () { locEl.value = "all"; budEl.value = "all"; render(); });
+      render();
+    })();
+  </script>
+<footer class="site-footer">
+    <div class="container footer-main">
+      <div class="footer-row-top">
+        <ul class="footer-links footer-links--left">
+          <li><a href="villas.html">All Villa Projects</a></li>
+          <li><a href="autumn-villa.html">Autumn Villa</a></li>
+          <li><a href="anvay-avillas.html">Anvay Avillas</a></li>
+          <li><a href="constella-villas.html">Constella Villas</a></li>
+          <li><a href="vertex-florenza.html">Vertex Florenza</a></li>
+        </ul>
+        <div class="footer-center-brand">
+          <a class="brand-logo brand-logo-footer" href="index.html" aria-label="Smart Villa Advisors Hyd">
+            <svg class="brand-logo-svg" viewBox="0 0 260 112" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <g fill="#CDAD77">
+                <polygon points="130,6 134,34 126,34"/><polygon points="103,12 123,35 117,38"/><polygon points="157,12 143,38 137,35"/>
+                <polygon points="84,26 115,39 112,43"/><polygon points="176,26 148,43 145,39"/><rect x="86" y="42" width="88" height="2.2"/>
+              </g>
+              <text x="130" y="78" text-anchor="middle" fill="#F7F4EE" font-family="'Albert Sans', sans-serif" font-size="29" font-weight="500" letter-spacing="4">SM&#923;RT VILL&#923;</text>
+              <text x="130" y="100" text-anchor="middle" fill="#F7F4EE" font-family="'Albert Sans', sans-serif" font-size="11.5" font-weight="500" letter-spacing="3.5">ADVISORS &#8226; HYDERABAD</text>
+            </svg>
+          </a>
+        </div>
+        <ul class="footer-links footer-links--right">
+          <li><a href="vertex-viva-calista.html">Vertex Viva Calista</a></li>
+          <li><a href="riddhi-laxman-county.html">Riddhi Laxman County</a></li>
+          <li><a href="kavuri-forest-nest.html">Kavuri Forest Nest</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="contact.html">Book Private Tour</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom-bar">
+      <div class="container footer-bottom-inner">
+        <span>Copyright &#169; 2026 Smart Villa Advisors Hyd. All rights reserved.</span>
+        <div class="footer-legal">
+          <a href="contact.html#rera-notice">TS-RERA Advisory Notice</a>
+          <a href="contact.html#privacy">Privacy Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
