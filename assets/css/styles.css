@@ -2775,3 +2775,9 @@ p {
 .section-parchment:has(.highlights-grid) {
   padding-block-start: 2.5rem !important;
 }
+
+/* Slightly rounded edges for Villa Projects dropdown menu */
+.dropdown-list {
+  border-radius: 14px !important;
+  overflow: hidden !important;
+}
