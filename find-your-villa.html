@@ -240,8 +240,7 @@
               </select>
             </div>
             <div style="display:flex;gap:0.75rem;flex-wrap:wrap;">
-              <button type="submit" class="btn-gold" style="border-radius:9999px;padding:0.9rem 2rem;cursor:pointer;">Search Villas</button>
-              <button type="button" id="finder-reset" class="btn-outline-light" style="border-radius:9999px;padding:0.9rem 1.4rem;color:#1c1f1a;border-color:rgba(28,31,26,0.25);cursor:pointer;">Reset</button>
+              <button type="button" id="finder-reset" class="btn-outline-light" style="border-radius:9999px;padding:0.9rem 1.8rem;color:#1c1f1a;border-color:rgba(28,31,26,0.25);cursor:pointer;">Reset</button>
             </div>
           </form>
         </div>
@@ -382,7 +381,7 @@
 
         gridEl.innerHTML = filtered.map(v =>
           '<article class="project-card">'
-          + '<a class="project-card-media" href="' + v.url + '"><img decoding="async" loading="lazy" src="' + v.img + '" alt="' + v.name + ' in ' + v.location + '"></a>'
+          + '<a class="project-card-media" href="' + v.url + '"><img decoding="async" loading="eager" src="' + v.img + '" alt="' + v.name + ' in ' + v.location + '"></a>'
           + '<div class="project-card-body">'
           + '<span class="eyebrow">' + v.area + '</span>'
           + '<h3 style="margin:0.35rem 0 0.6rem;"><a href="' + v.url + '">' + v.name + '</a></h3>'
