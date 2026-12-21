@@ -2761,3 +2761,9 @@ p {
   object-fit: cover !important;
   object-position: center !important;
 }
+
+/* Fix mobile tap bug where .btn-gold:active transform cancelled card image clicks */
+.project-card-footer a::after {
+  display: none !important;
+  content: none !important;
+}
