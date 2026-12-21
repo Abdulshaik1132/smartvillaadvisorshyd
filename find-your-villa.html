@@ -399,6 +399,21 @@
       locEl.addEventListener("change", render);
       budEl.addEventListener("change", render);
       resetEl.addEventListener("click", function () { locEl.value = "all"; budEl.value = "all"; render(); });
+      // Prefetch target villa page on hover/touch for near-instant navigation
+      const prefetched = new Set();
+      function prefetchVilla(e) {
+        const link = e.target.closest("a[href$='.html']");
+        if (!link) return;
+        const href = link.getAttribute("href");
+        if (!href || prefetched.has(href)) return;
+        prefetched.add(href);
+        const l = document.createElement("link");
+        l.rel = "prefetch";
+        l.href = href;
+        document.head.appendChild(l);
+      }
+      gridEl.addEventListener("mouseenter", prefetchVilla, true);
+      gridEl.addEventListener("touchstart", prefetchVilla, { capture: true, passive: true });
       render();
     })();
   </script>
