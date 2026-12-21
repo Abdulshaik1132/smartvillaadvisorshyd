@@ -2767,3 +2767,11 @@ p {
   display: none !important;
   content: none !important;
 }
+
+/* Reduce vertical gap above Premium Features / Project Highlights section */
+.section-ivory:has(.living-grid) {
+  padding-block-end: 2.25rem !important;
+}
+.section-parchment:has(.highlights-grid) {
+  padding-block-start: 2.5rem !important;
+}
