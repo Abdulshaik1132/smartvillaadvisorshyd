@@ -10,7 +10,7 @@
     },
     {
       "source": "/blog-post.html/:slug",
-      "destination": "/blog-post.html"
+      "destination": "/api/blog-post?slug=:slug"
     }
   ]
 }
