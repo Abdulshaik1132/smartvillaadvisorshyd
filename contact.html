@@ -292,5 +292,38 @@
     </a>
   </div>
   <!-- floating-contact:end -->
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var form = document.querySelector('form[data-enhanced-form="contact"]');
+      if (!form) return;
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var name = (document.getElementById("c-name").value || "").trim();
+        var email = (document.getElementById("c-email").value || "").trim();
+        var phone = (document.getElementById("c-phone").value || "").trim();
+        var corridorEl = document.getElementById("c-corridor");
+        var corridor = corridorEl ? (corridorEl.options[corridorEl.selectedIndex]?.text || corridorEl.value || "") : "";
+        var message = (document.getElementById("c-message").value || "").trim();
+
+        if (!name || !phone) {
+          alert("Please enter your full name and phone number.");
+          return;
+        }
+
+        var lines = [
+          "*New Advisory Request — Smart Villa Advisors Hyd*",
+          "",
+          "*Name:* " + name,
+          "*Phone:* " + phone
+        ];
+        if (email) lines.push("*Email:* " + email);
+        if (corridor) lines.push("*Preferred Corridor / Project:* " + corridor);
+        if (message) lines.push("*Details:* " + message);
+
+        var waUrl = "https://wa.me/917901238341?text=" + encodeURIComponent(lines.join("\n"));
+        window.open(waUrl, "_blank", "noopener,noreferrer");
+      }, true);
+    });
+  </script>
 </body>
 </html>
