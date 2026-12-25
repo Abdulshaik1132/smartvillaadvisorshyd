@@ -2815,3 +2815,33 @@ p {
 .fab-whatsapp {
   background: #25D366;
 }
+
+/* Gentle slow heartbeat animation for floating WhatsApp button */
+@keyframes waHeartbeat {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 8px 22px rgba(37, 211, 102, 0.35);
+  }
+  14% {
+    transform: scale(1.08);
+    box-shadow: 0 10px 28px rgba(37, 211, 102, 0.55);
+  }
+  28% {
+    transform: scale(1);
+    box-shadow: 0 8px 22px rgba(37, 211, 102, 0.35);
+  }
+  42% {
+    transform: scale(1.06);
+    box-shadow: 0 10px 26px rgba(37, 211, 102, 0.5);
+  }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 8px 22px rgba(37, 211, 102, 0.35);
+  }
+}
+.fab-whatsapp {
+  animation: waHeartbeat 2.6s ease-in-out infinite;
+}
+.fab-whatsapp:hover {
+  animation-play-state: paused;
+}
