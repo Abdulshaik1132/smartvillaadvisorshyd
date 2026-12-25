@@ -18,7 +18,10 @@ const STATIC_ITEMS = [
   ["Vertex Viva Calista — Tukkuguda", "vertex-viva-calista.html", "Spacious gated community villas in the fast-growing Tukkuguda corridor.", "Villa Projects"],
   ["Riddhi Laxman County — Tukkuguda, Mankhal", "riddhi-laxman-county.html", "HMDA & TS-RERA approved gated villa community near Shamshabad Airport and ORR.", "Villa Projects"],
   ["Kavuri Forest Nest — Immaguda, Tukkuguda", "kavuri-forest-nest.html", "Eco-luxury nature-themed gated community villas surrounded by greenery.", "Villa Projects"],
-  ["Anvay Avillas — Kongara Kalan", "anvay-avillas.html", "Gated community villas along the Kongara Kalan and Future City corridor.", "Villa Projects"]
+  ["Anvay Avillas — Kongara Kalan", "anvay-avillas.html", "Gated community villas along the Kongara Kalan and Future City corridor.", "Villa Projects"],
+  ["Subishi Breeze — Dubbacherla, Mansanpalle", "subishi-breeze.html", "~90-acre low-density gated community with 528 luxury 4 BHK villas (400 & 800 sq. yds). RERA P02400011055.", "Villa Projects"],
+  ["Subishi Serenity Homes — Maheshwaram", "subishi-serenity.html", "~53-acre gated community with 272–273 luxury 4 BHK triplex villas. RERA P02400009573.", "Villa Projects"],
+  ["Subishi Sierra — South Hyderabad", "subishi-sierra.html", "~36-acre gated community with 336 premium 4 BHK villas (~300 sq. yds, ~3,600 sq. ft.). RERA P02400011199.", "Villa Projects"]
 ];
 
 function escapeXml(str) {

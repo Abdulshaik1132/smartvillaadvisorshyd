@@ -19,6 +19,9 @@ const STATIC_PAGES = [
   ["riddhi-laxman-county.html", "0.9", "weekly"],
   ["kavuri-forest-nest.html", "0.9", "weekly"],
   ["subishi-nirvana.html", "0.9", "weekly"],
+  ["subishi-breeze.html", "0.9", "weekly"],
+  ["subishi-serenity.html", "0.9", "weekly"],
+  ["subishi-sierra.html", "0.9", "weekly"],
 ];
 
 function escapeXml(str) {
